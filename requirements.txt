@@ -1,0 +1,7 @@
+python-dotenv>=1.0.1
+requests>=2.32.3
+tqdm>=4.66.4
+pypdf>=4.2.0
+urllib3<2
+Pillow>=10.4.0
+pypdfium2>=4.30.0
