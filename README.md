@@ -1,6 +1,6 @@
 # OCR PDF Reader
 
-Odia語PDFの指定ページ範囲をOCRするPythonツールです。主対象は、低コントラストで劣化した古い新聞スキャンです。
+Odia語PDFをOCRするPythonツールです。主対象は、低コントラストで劣化した古い新聞スキャンです。
 
 現在の主経路は `tesseract` です。ページごとに紙面の暗さを見て `contrast` と `sharpen` の初期値を推定し、必要なページだけ追加探索してからOCRします。
 
@@ -18,7 +18,18 @@ bash scripts/install_tesseract_odia.sh
 
 ## 使い方
 
-### 推奨: 1-30ページを自動最適化つきでOCRする
+### 推奨: 単一PDFを自動最適化つきでOCRする
+
+```bash
+source .venv/bin/activate
+python3 -m ocr_pdf_reader \
+  --input "pdf/Utkal Dipika v.39 (1904).part001.pdf" \
+  --engine tesseract
+```
+
+`--pages` を省略すると全ページを実行します。
+
+### ページ範囲を指定する
 
 ```bash
 source .venv/bin/activate
@@ -28,13 +39,42 @@ python3 -m ocr_pdf_reader \
   --engine tesseract
 ```
 
+### 複数ファイルをまとめて処理する
+
+```bash
+source .venv/bin/activate
+python3 -m ocr_pdf_reader \
+  --input "pdf/Utkal Dipika v.39 (1904).part001.pdf" \
+  --input "pdf/Utkal Dipika v.39 (1904).part002.pdf" \
+  --pages "1-5" \
+  --engine tesseract
+```
+
+### フォルダ内のPDFをまとめて処理する
+
+```bash
+source .venv/bin/activate
+python3 -m ocr_pdf_reader \
+  --input "pdf" \
+  --engine tesseract
+```
+
+### サブフォルダも含めて処理する
+
+```bash
+source .venv/bin/activate
+python3 -m ocr_pdf_reader \
+  --input "archive" \
+  --recursive \
+  --engine tesseract
+```
+
 ### 固定値で実行する
 
 ```bash
 source .venv/bin/activate
 python3 -m ocr_pdf_reader \
   --input "pdf/Utkal Dipika v.39 (1904).part001.pdf" \
-  --pages "1-30" \
   --engine tesseract \
   --disable-preprocess-optimization \
   --contrast 2.2 \
@@ -82,6 +122,13 @@ OCR結果は `output/` 以下に保存されます。
 
 - `*.txt`: ページごとのOCRテキスト
 - `*.json`: OCR結果、選択された前処理、候補スコア
+
+出力ファイル名には元PDF名、ページ範囲、エンジン名が入ります。
+
+例:
+
+- `Utkal Dipika v.39 (1904).part001_p1-40_tesseract.txt`
+- `Utkal Dipika v.39 (1904).part002_p1-5_tesseract.json`
 
 ## 付録: Azure Vision
 

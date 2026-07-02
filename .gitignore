@@ -7,3 +7,5 @@ __pycache__/
 output/
 logs/
 .pytest_cache/
+tmp_inputs/
+
